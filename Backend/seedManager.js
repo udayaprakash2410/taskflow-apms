@@ -1,35 +1,43 @@
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const bcrypt = require("bcryptjs");
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const User = require("./models/User");
 
 dotenv.config();
 
-const createManager = async () => {
+const createOrUpdateManager = async () => {
   try {
     await mongoose.connect(process.env.MONGO_URI);
+
+    const email = "manager@apms.com";
+    const password = "Manager@123";
+
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     const existingManager = await User.findOne({
       role: "manager",
     });
 
     if (existingManager) {
-      console.log("Manager already exists");
+      existingManager.email = email;
+      existingManager.password = hashedPassword;
+      existingManager.name = "APMS Manager";
+      existingManager.role = "manager";
+
+      await existingManager.save();
+
+      console.log("Manager account updated successfully");
+      console.log("Email:", email);
+
       process.exit();
     }
 
-    const email = process.env.INITIAL_MANAGER_EMAIL?.trim().toLowerCase();
-    const password = process.env.INITIAL_MANAGER_PASSWORD;
-
-    if (!email || !password || password.length < 8) {
-      throw new Error("Set INITIAL_MANAGER_EMAIL and INITIAL_MANAGER_PASSWORD (8+ characters) in .env before seeding.");
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-
     const manager = await User.create({
-      name: process.env.INITIAL_MANAGER_NAME?.trim() || "APMS Manager",
+      name: "APMS Manager",
       email,
       password: hashedPassword,
       role: "manager",
@@ -45,4 +53,4 @@ const createManager = async () => {
   }
 };
 
-createManager();
+createOrUpdateManager();

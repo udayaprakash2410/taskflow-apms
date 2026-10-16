@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import {
   User,
@@ -10,14 +11,15 @@ import {
   CheckCircle2,
   AlertCircle,
   RefreshCw,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
-
-const API_URL = "https://taskflow-apms.onrender.com/api";
+import { API_URL } from "../config/api";
 
 export default function Settings() {
-  const { role, token, currentUser, logout } = useWorkspace();
+  const { role, token, logout } = useWorkspace();
 
   const [profile, setProfile] = useState({
     name: "",
@@ -26,11 +28,8 @@ export default function Settings() {
   });
 
   const [profileLoading, setProfileLoading] = useState(true);
-
   const [savingProfile, setSavingProfile] = useState(false);
-
   const [profileMessage, setProfileMessage] = useState("");
-
   const [profileError, setProfileError] = useState("");
 
   const [passwordData, setPasswordData] = useState({
@@ -40,10 +39,13 @@ export default function Settings() {
   });
 
   const [changingPassword, setChangingPassword] = useState(false);
-
   const [passwordMessage, setPasswordMessage] = useState("");
-
   const [passwordError, setPasswordError] = useState("");
+
+  // Show/hide password states
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // ======================================================
   // FETCH PROFILE
@@ -73,7 +75,6 @@ export default function Settings() {
       });
     } catch (error) {
       console.error("Fetch profile error:", error);
-
       setProfileError(error.message || "Failed to load profile.");
     } finally {
       setProfileLoading(false);
@@ -132,7 +133,6 @@ export default function Settings() {
       setProfileMessage("Profile updated successfully.");
     } catch (error) {
       console.error("Save profile error:", error);
-
       setProfileError(error.message || "Failed to update profile.");
     } finally {
       setSavingProfile(false);
@@ -164,13 +164,11 @@ export default function Settings() {
 
     if (passwordData.newPassword !== passwordData.confirmPassword) {
       setPasswordError("New passwords do not match.");
-
       return;
     }
 
     if (passwordData.newPassword.length < 6) {
       setPasswordError("New password must be at least 6 characters.");
-
       return;
     }
 
@@ -202,9 +200,12 @@ export default function Settings() {
         newPassword: "",
         confirmPassword: "",
       });
+
+      setShowCurrentPassword(false);
+      setShowNewPassword(false);
+      setShowConfirmPassword(false);
     } catch (error) {
       console.error("Change password error:", error);
-
       setPasswordError(error.message || "Failed to change password.");
     } finally {
       setChangingPassword(false);
@@ -236,22 +237,15 @@ export default function Settings() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      {/* ==================================================
-          HEADER
-      ================================================== */}
-
+      {/* HEADER */}
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-
         <p className="mt-1 text-sm text-slate-500">
           Manage your TaskFlow account and security.
         </p>
       </div>
 
-      {/* ==================================================
-          PROFILE
-      ================================================== */}
-
+      {/* PROFILE */}
       <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-100 p-6">
           <div className="flex items-center gap-3">
@@ -261,7 +255,6 @@ export default function Settings() {
 
             <div>
               <h2 className="text-lg font-bold text-slate-900">Profile</h2>
-
               <p className="text-sm text-slate-500">
                 Update your personal information.
               </p>
@@ -272,7 +265,6 @@ export default function Settings() {
         <form onSubmit={handleSaveProfile} className="p-6">
           <div className="grid gap-5 md:grid-cols-2">
             {/* NAME */}
-
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Full name
@@ -297,7 +289,6 @@ export default function Settings() {
             </div>
 
             {/* EMAIL */}
-
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Email address
@@ -322,7 +313,6 @@ export default function Settings() {
             </div>
 
             {/* ROLE */}
-
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Role
@@ -330,7 +320,6 @@ export default function Settings() {
 
               <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
                 <Shield size={17} className="text-slate-400" />
-
                 <span className="text-sm font-medium capitalize text-slate-700">
                   {profile.role || role}
                 </span>
@@ -342,12 +331,9 @@ export default function Settings() {
             </div>
           </div>
 
-          {/* PROFILE MESSAGE */}
-
           {profileMessage && (
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
               <CheckCircle2 size={17} />
-
               {profileMessage}
             </div>
           )}
@@ -355,7 +341,6 @@ export default function Settings() {
           {profileError && (
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
               <AlertCircle size={17} />
-
               {profileError}
             </div>
           )}
@@ -382,10 +367,7 @@ export default function Settings() {
         </form>
       </div>
 
-      {/* ==================================================
-          SECURITY
-      ================================================== */}
-
+      {/* SECURITY */}
       <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="border-b border-slate-100 p-6">
           <div className="flex items-center gap-3">
@@ -395,7 +377,6 @@ export default function Settings() {
 
             <div>
               <h2 className="text-lg font-bold text-slate-900">Security</h2>
-
               <p className="text-sm text-slate-500">
                 Change your account password.
               </p>
@@ -405,61 +386,125 @@ export default function Settings() {
 
         <form onSubmit={handleChangePassword} className="p-6">
           <div className="grid gap-5 md:grid-cols-3">
+            {/* CURRENT PASSWORD */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Current password
               </label>
 
-              <input
-                type="password"
-                name="currentPassword"
-                value={passwordData.currentPassword}
-                onChange={handlePasswordChange}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
-                placeholder="Current password"
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showCurrentPassword ? "text" : "password"}
+                  name="currentPassword"
+                  value={passwordData.currentPassword}
+                  onChange={handlePasswordChange}
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-11 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  placeholder="Current password"
+                  autoComplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowCurrentPassword((previous) => !previous)
+                  }
+                  aria-label={
+                    showCurrentPassword
+                      ? "Hide current password"
+                      : "Show current password"
+                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-violet-600"
+                >
+                  {showCurrentPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
             </div>
 
+            {/* NEW PASSWORD */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 New password
               </label>
 
-              <input
-                type="password"
-                name="newPassword"
-                value={passwordData.newPassword}
-                onChange={handlePasswordChange}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
-                placeholder="New password"
-                minLength={6}
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showNewPassword ? "text" : "password"}
+                  name="newPassword"
+                  value={passwordData.newPassword}
+                  onChange={handlePasswordChange}
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-11 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  placeholder="New password"
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowNewPassword((previous) => !previous)}
+                  aria-label={
+                    showNewPassword ? "Hide new password" : "Show new password"
+                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-violet-600"
+                >
+                  {showNewPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
             </div>
 
+            {/* CONFIRM PASSWORD */}
             <div>
               <label className="mb-2 block text-sm font-semibold text-slate-700">
                 Confirm password
               </label>
 
-              <input
-                type="password"
-                name="confirmPassword"
-                value={passwordData.confirmPassword}
-                onChange={handlePasswordChange}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
-                placeholder="Confirm password"
-                minLength={6}
-                required
-              />
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  name="confirmPassword"
+                  value={passwordData.confirmPassword}
+                  onChange={handlePasswordChange}
+                  className="w-full rounded-xl border border-slate-200 px-4 py-3 pr-11 text-sm outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+                  placeholder="Confirm password"
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setShowConfirmPassword((previous) => !previous)
+                  }
+                  aria-label={
+                    showConfirmPassword
+                      ? "Hide confirm password"
+                      : "Show confirm password"
+                  }
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-violet-600"
+                >
+                  {showConfirmPassword ? (
+                    <EyeOff size={18} />
+                  ) : (
+                    <Eye size={18} />
+                  )}
+                </button>
+              </div>
             </div>
           </div>
 
           {passwordMessage && (
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">
               <CheckCircle2 size={17} />
-
               {passwordMessage}
             </div>
           )}
@@ -467,7 +512,6 @@ export default function Settings() {
           {passwordError && (
             <div className="mt-5 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
               <AlertCircle size={17} />
-
               {passwordError}
             </div>
           )}
@@ -494,16 +538,12 @@ export default function Settings() {
         </form>
       </div>
 
-      {/* ==================================================
-          ACCOUNT
-      ================================================== */}
-
+      {/* ACCOUNT */}
       <div className="rounded-2xl border border-red-100 bg-white shadow-sm">
         <div className="p-6">
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
               <h2 className="text-lg font-bold text-slate-900">Account</h2>
-
               <p className="mt-1 text-sm text-slate-500">
                 Sign out from your TaskFlow account.
               </p>

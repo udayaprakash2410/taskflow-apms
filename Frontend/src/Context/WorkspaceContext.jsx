@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 
 import { createContext, useContext, useState } from "react";
+import { API_URL } from "../config/api";
 
 const AuthContext = createContext(null);
 
@@ -21,7 +22,7 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     try {
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/auth/login",
+        `${API_URL}/auth/login`,
         {
           method: "POST",
           headers: {

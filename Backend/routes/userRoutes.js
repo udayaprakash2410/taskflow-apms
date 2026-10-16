@@ -111,7 +111,7 @@ router.get(
   protect,
   async (req, res) => {
     try {
-      const user = await User.findById(req.user._id).select("-password");
+      const user = await User.findById(req.user.id).select("-password");
 
       if (!user) {
         return res.status(404).json({
@@ -142,7 +142,7 @@ router.put(
     try {
       const { name, email, jobTitle } = req.body;
 
-      const user = await User.findById(req.user._id);
+      const user = await User.findById(req.user.id);
 
       if (!user) {
         return res.status(404).json({
@@ -151,11 +151,30 @@ router.put(
       }
 
       if (name !== undefined) {
+        if (typeof name !== "string" || !name.trim()) {
+          return res.status(400).json({
+            message: "Name cannot be empty.",
+          });
+        }
+
         user.name = name.trim();
       }
 
       if (email !== undefined) {
+        if (typeof email !== "string") {
+          return res.status(400).json({
+            message: "Please enter a valid email address.",
+          });
+        }
+
         const cleanEmail = email.trim().toLowerCase();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(cleanEmail)) {
+          return res.status(400).json({
+            message: "Please enter a valid email address.",
+          });
+        }
 
         const existingUser = await User.findOne({
           email: cleanEmail,
@@ -209,13 +228,19 @@ router.put(
     try {
       const { currentPassword, newPassword } = req.body;
 
-      if (!currentPassword || !newPassword) {
+      if (
+        typeof currentPassword !== "string" ||
+        typeof newPassword !== "string" ||
+        !currentPassword ||
+        newPassword.length < 6 ||
+        newPassword.length > 128
+      ) {
         return res.status(400).json({
-          message: "Current password and new password are required.",
+          message: "Current password and a new password between 6 and 128 characters are required.",
         });
       }
 
-      const user = await User.findById(req.user._id);
+      const user = await User.findById(req.user.id);
 
       if (!user) {
         return res.status(404).json({
