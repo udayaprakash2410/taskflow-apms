@@ -457,6 +457,13 @@ export default function Announcements() {
         );
       }
 
+      if (
+        form.audienceType === "selected-employees" &&
+        form.recipients.length === 0
+      ) {
+        throw new Error("Please select at least one employee.");
+      }
+
       const payload = {
         title: form.title.trim(),
         message: form.message.trim(),
@@ -695,6 +702,25 @@ export default function Announcements() {
   const canManageAnnouncements =
     role === "manager" || role === "hr";
 
+  const audienceOptions =
+    role === "manager"
+      ? [{ value: "hr", label: "HR" }]
+      : [
+          { value: "all-employees", label: "All Employees" },
+          { value: "selected-employees", label: "Selected Employees" },
+        ];
+
+  const canModifyAnnouncement = (announcement) => {
+    if (!canManageAnnouncements || !currentUserId) {
+      return false;
+    }
+
+    const creatorId =
+      announcement.createdBy?._id || announcement.createdBy;
+
+    return String(creatorId) === String(currentUserId);
+  };
+
   // ====================================================
   // RENDER
   // ====================================================
@@ -910,6 +936,8 @@ export default function Announcements() {
           {filteredAnnouncements.map((announcement) => {
             const TypeIcon = getTypeIcon(announcement.type);
 
+            const canModify = canModifyAnnouncement(announcement);
+
             const announcementRead = announcement.readBy?.some(
               (user) => {
                 const readUserId =
@@ -1052,7 +1080,7 @@ export default function Announcements() {
                   </button>
 
                   <div className="flex items-center gap-2">
-                    {canManageAnnouncements && (
+                    {canModify && (
                       <>
                         <button
                           type="button"
@@ -1218,27 +1246,17 @@ export default function Announcements() {
                     onChange={handleChange}
                     className="w-full rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-violet-500"
                   >
-                    <option value="all-employees">
-                      All Employees
-                    </option>
-
-                    <option value="hr">
-                      HR
-                    </option>
-
-                    <option value="manager">
-                      Managers
-                    </option>
-
-                    <option value="specific-employees">
-                      Specific Employees
-                    </option>
+                    {audienceOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 {/* SPECIFIC EMPLOYEES */}
 
-                {form.audienceType === "specific-employees" && (
+                {form.audienceType === "selected-employees" && (
                   <div className="rounded-lg border border-slate-200 p-4">
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <p className="text-sm font-semibold text-slate-700">
