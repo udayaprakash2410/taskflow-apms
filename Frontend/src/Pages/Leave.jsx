@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 export default function Leave() {
   const { currentUser, token } = useAuth();
@@ -38,7 +39,7 @@ export default function Leave() {
       setError("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/leaves/my",
+        `${API_URL}/leaves/my`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -72,7 +73,7 @@ export default function Leave() {
       setError("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/leaves",
+        `${API_URL}/leaves`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -136,7 +137,7 @@ export default function Leave() {
 
     try {
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/leaves",
+        `${API_URL}/leaves`,
         {
           method: "POST",
           headers: {
@@ -183,7 +184,7 @@ export default function Leave() {
 
     try {
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/leaves/${leaveId}/approve`,
+        `${API_URL}/leaves/${leaveId}/approve`,
         {
           method: "PUT",
           headers: {
@@ -221,7 +222,7 @@ export default function Leave() {
 
     try {
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/leaves/${leaveId}/reject`,
+        `${API_URL}/leaves/${leaveId}/reject`,
         {
           method: "PUT",
           headers: {

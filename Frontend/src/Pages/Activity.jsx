@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { useAuth } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 export default function Activity() {
   const { token, role } = useAuth();
@@ -28,7 +29,7 @@ export default function Activity() {
       if (!token) return;
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/activities/mark-read",
+        `${API_URL}/activities/mark-read`,
         {
           method: "PUT",
           headers: {
@@ -77,7 +78,7 @@ export default function Activity() {
       // --------------------------------------------------
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/activities",
+        `${API_URL}/activities`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

@@ -12,6 +12,7 @@ import {
 
 import { useWorkspace } from "../Context/WorkspaceContext";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../config/api";
 
 export default function Dashboard() {
   const { role, currentUser, token } = useWorkspace();
@@ -62,7 +63,7 @@ export default function Dashboard() {
         if (role === "employee") {
           // Employee → only assigned projects
           const response = await fetch(
-            "https://taskflow-apms.onrender.com/api/projects/my",
+            `${API_URL}/projects/my`,
             {
               headers,
             },
@@ -78,7 +79,7 @@ export default function Dashboard() {
         } else if (role === "manager" || role === "hr") {
           // Manager + HR → all company projects
           const response = await fetch(
-            "https://taskflow-apms.onrender.com/api/projects",
+            `${API_URL}/projects`,
             {
               headers,
             },
@@ -104,7 +105,7 @@ export default function Dashboard() {
         if (role === "employee") {
           // Employee → only assigned tasks
           const response = await fetch(
-            "https://taskflow-apms.onrender.com/api/tasks/my",
+            `${API_URL}/tasks/my`,
             {
               headers,
             },
@@ -120,7 +121,7 @@ export default function Dashboard() {
         } else if (role === "manager" || role === "hr") {
           // Manager + HR → all company tasks
           const response = await fetch(
-            "https://taskflow-apms.onrender.com/api/tasks",
+            `${API_URL}/tasks`,
             {
               headers,
             },
@@ -143,7 +144,7 @@ export default function Dashboard() {
 
         if (role === "manager" || role === "hr") {
           const response = await fetch(
-            "https://taskflow-apms.onrender.com/api/users/employees",
+            `${API_URL}/users/employees`,
             {
               headers,
             },
@@ -163,7 +164,7 @@ export default function Dashboard() {
         // ==================================================
 
         const activityResponse = await fetch(
-          "https://taskflow-apms.onrender.com/api/activities/dashboard",
+          `${API_URL}/activities/dashboard`,
           {
             headers,
           },

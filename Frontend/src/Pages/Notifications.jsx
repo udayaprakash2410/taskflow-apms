@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Bell, CheckCheck } from "lucide-react";
 import { useAuth } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 export default function Notifications() {
   const { token } = useAuth();
@@ -21,7 +22,7 @@ export default function Notifications() {
       setError("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/notifications",
+        `${API_URL}/notifications`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -65,7 +66,7 @@ export default function Notifications() {
       setMarkingId(notificationId);
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/notifications/${notificationId}/read`,
+        `${API_URL}/notifications/${notificationId}/read`,
         {
           method: "PUT",
           headers: {
@@ -112,7 +113,7 @@ export default function Notifications() {
       setError("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/notifications/read-all",
+        `${API_URL}/notifications/read-all`,
         {
           method: "PUT",
           headers: {

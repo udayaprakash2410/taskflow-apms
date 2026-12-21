@@ -17,6 +17,7 @@ import {
 
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../Context/WorkspaceContext";
+import { API_URL } from "../../config/api";
 
 const projectLinks = [
   {
@@ -89,7 +90,7 @@ export default function Sidebar() {
       if (!token) return;
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/notifications/unread-count",
+        `${API_URL}/notifications/unread-count`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -124,7 +125,7 @@ export default function Sidebar() {
       }
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/activities/unread-count",
+        `${API_URL}/activities/unread-count`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -154,7 +155,7 @@ export default function Sidebar() {
       if (!token) return;
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/announcements/unread/count",
+        `${API_URL}/announcements/unread/count`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

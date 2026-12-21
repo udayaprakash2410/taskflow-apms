@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 const tabs = [
   ["overview", "Overview", LayoutDashboard],
@@ -148,7 +149,7 @@ export default function ProjectDetails() {
       setError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/projects/${projectId}`,
+        `${API_URL}/projects/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -195,7 +196,7 @@ export default function ProjectDetails() {
       setMemberError("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/users/employees",
+        `${API_URL}/users/employees`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -266,7 +267,7 @@ export default function ProjectDetails() {
       setMemberMessage("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/projects/${projectId}/members`,
+        `${API_URL}/projects/${projectId}/members`,
         {
           method: "PUT",
 
@@ -316,7 +317,7 @@ export default function ProjectDetails() {
       setTaskError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/tasks/project/${projectId}`,
+        `${API_URL}/tasks/project/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -363,7 +364,7 @@ export default function ProjectDetails() {
       setActivityError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/activities/project/${projectId}`,
+        `${API_URL}/activities/project/${projectId}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -462,8 +463,8 @@ export default function ProjectDetails() {
       setTaskError("");
 
       const url = editingTaskId
-        ? `https://taskflow-apms.onrender.com/api/tasks/${editingTaskId}`
-        : "https://taskflow-apms.onrender.com/api/tasks";
+        ? `${API_URL}/tasks/${editingTaskId}`
+        : `${API_URL}/tasks`;
 
       const method = editingTaskId ? "PUT" : "POST";
 
@@ -491,7 +492,7 @@ export default function ProjectDetails() {
       // When creating a task, optionally assign it immediately.
       if (!editingTaskId && selectedTaskEmployeeId) {
         const assignResponse = await fetch(
-          `https://taskflow-apms.onrender.com/api/tasks/${savedTask._id}/assign`,
+          `${API_URL}/tasks/${savedTask._id}/assign`,
           {
             method: "PUT",
             headers: {
@@ -567,7 +568,7 @@ export default function ProjectDetails() {
       setTaskError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/tasks/${taskId}`,
+        `${API_URL}/tasks/${taskId}`,
         {
           method: "DELETE",
 
@@ -603,7 +604,7 @@ export default function ProjectDetails() {
       setTaskAssignmentError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/tasks/${taskId}/assign`,
+        `${API_URL}/tasks/${taskId}/assign`,
         {
           method: "PUT",
 
@@ -682,7 +683,7 @@ export default function ProjectDetails() {
       setError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/projects/${projectId}`,
+        `${API_URL}/projects/${projectId}`,
         {
           method: "PUT",
 
@@ -728,7 +729,7 @@ export default function ProjectDetails() {
       setError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/projects/${projectId}`,
+        `${API_URL}/projects/${projectId}`,
         {
           method: "DELETE",
 

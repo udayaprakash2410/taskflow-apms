@@ -18,9 +18,9 @@ import {
 } from "lucide-react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
-const API_URL =
-  "https://taskflow-apms.onrender.com/api/announcements";
+const announcementsApiUrl = `${API_URL}/announcements`;
 
 // ======================================================
 // TYPES
@@ -194,7 +194,7 @@ export default function Announcements() {
   const fetchAnnouncements = useCallback(() =>
     Promise.resolve().then(async () => {
       try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(announcementsApiUrl, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -243,7 +243,7 @@ export default function Announcements() {
 
     try {
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/users/employees",
+        `${API_URL}/users/employees`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -273,8 +273,8 @@ export default function Announcements() {
     try {
       const endpoint =
         role === "employee"
-          ? "https://taskflow-apms.onrender.com/api/projects/my"
-          : "https://taskflow-apms.onrender.com/api/projects";
+          ? `${API_URL}/projects/my`
+          : `${API_URL}/projects`;
 
       const response = await fetch(endpoint, {
         headers: {
@@ -485,8 +485,8 @@ export default function Announcements() {
       }
 
       const url = editingId
-        ? `${API_URL}/${editingId}`
-        : API_URL;
+        ? `${announcementsApiUrl}/${editingId}`
+        : announcementsApiUrl;
 
       const response = await fetch(url, {
         method: editingId ? "PUT" : "POST",
@@ -545,7 +545,7 @@ export default function Announcements() {
       setSuccess("");
 
       const response = await fetch(
-        `${API_URL}/${announcementId}`,
+        `${announcementsApiUrl}/${announcementId}`,
         {
           method: "DELETE",
           headers: {
@@ -593,7 +593,7 @@ export default function Announcements() {
       setError("");
 
       const response = await fetch(
-        `${API_URL}/${announcement._id}/read`,
+        `${announcementsApiUrl}/${announcement._id}/read`,
         {
           method: "PUT",
           headers: {

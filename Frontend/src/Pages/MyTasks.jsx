@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 const style = {
   "To Do": "bg-slate-100 text-slate-600",
@@ -80,7 +81,7 @@ export default function MyTasks() {
         setNotice("");
 
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/tasks",
+          `${API_URL}/tasks`,
           {
             method: "POST",
             headers: {
@@ -101,7 +102,7 @@ export default function MyTasks() {
 
         if (selectedAssignee) {
           const assignResponse = await fetch(
-            `https://taskflow-apms.onrender.com/api/tasks/${createdTask._id}/assign`,
+            `${API_URL}/tasks/${createdTask._id}/assign`,
             {
               method: "PUT",
               headers: {
@@ -172,8 +173,8 @@ export default function MyTasks() {
 
         const response = await fetch(
           role === "employee"
-            ? "https://taskflow-apms.onrender.com/api/tasks/my"
-            : "https://taskflow-apms.onrender.com/api/tasks",
+            ? `${API_URL}/tasks/my`
+            : `${API_URL}/tasks`,
           {
             method: "GET",
             headers: {
@@ -208,10 +209,10 @@ export default function MyTasks() {
 
     if (role === "manager") {
       Promise.all([
-        fetch("https://taskflow-apms.onrender.com/api/projects", {
+        fetch(`${API_URL}/projects`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
-        fetch("https://taskflow-apms.onrender.com/api/users/employees", {
+        fetch(`${API_URL}/users/employees`, {
           headers: { Authorization: `Bearer ${token}` },
         }),
       ])
@@ -236,7 +237,7 @@ export default function MyTasks() {
       setError("");
 
       const response = await fetch(
-        `https://taskflow-apms.onrender.com/api/tasks/${taskId}/status`,
+        `${API_URL}/tasks/${taskId}/status`,
         {
           method: "PUT",
           headers: {
@@ -295,7 +296,7 @@ export default function MyTasks() {
       setNotice("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/tasks",
+        `${API_URL}/tasks`,
         {
           method: "POST",
           headers: {
@@ -316,7 +317,7 @@ export default function MyTasks() {
 
       if (selectedAssignee) {
         const assignResponse = await fetch(
-          `https://taskflow-apms.onrender.com/api/tasks/${createdTask._id}/assign`,
+          `${API_URL}/tasks/${createdTask._id}/assign`,
           {
             method: "PUT",
             headers: {
@@ -583,7 +584,7 @@ export default function MyTasks() {
                   setNotice("");
 
                   const response = await fetch(
-                    "https://taskflow-apms.onrender.com/api/tasks",
+                    `${API_URL}/tasks`,
                     {
                       method: "POST",
                       headers: {
@@ -604,7 +605,7 @@ export default function MyTasks() {
 
                   if (selectedAssignee) {
                     const assignResponse = await fetch(
-                      `https://taskflow-apms.onrender.com/api/tasks/${createdTask._id}/assign`,
+                      `${API_URL}/tasks/${createdTask._id}/assign`,
                       {
                         method: "PUT",
                         headers: {
@@ -791,7 +792,7 @@ export default function MyTasks() {
                   setNotice("");
 
                   const response = await fetch(
-                    "https://taskflow-apms.onrender.com/api/tasks",
+                    `${API_URL}/tasks`,
                     {
                       method: "POST",
                       headers: {
@@ -812,7 +813,7 @@ export default function MyTasks() {
 
                   if (selectedAssignee) {
                     const assignResponse = await fetch(
-                      `https://taskflow-apms.onrender.com/api/tasks/${createdTask._id}/assign`,
+                      `${API_URL}/tasks/${createdTask._id}/assign`,
                       {
                         method: "PUT",
                         headers: {

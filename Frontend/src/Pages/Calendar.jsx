@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 const weekdayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -21,8 +22,8 @@ export default function Calendar() {
       try {
         const response = await fetch(
           role === "employee"
-            ? "https://taskflow-apms.onrender.com/api/tasks/my"
-            : "https://taskflow-apms.onrender.com/api/tasks",
+            ? `${API_URL}/tasks/my`
+            : `${API_URL}/tasks`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

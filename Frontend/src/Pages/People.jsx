@@ -13,6 +13,7 @@ import {
 import { useSearchParams } from "react-router-dom";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 
 export default function People() {
@@ -65,7 +66,7 @@ export default function People() {
       setError("");
 
       const employeesResponse = await fetch(
-        "https://taskflow-apms.onrender.com/api/users/employees",
+        `${API_URL}/users/employees`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -86,7 +87,7 @@ export default function People() {
 
       if (role === "manager") {
         const hrResponse = await fetch(
-          "https://taskflow-apms.onrender.com/api/users/hr",
+          `${API_URL}/users/hr`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -192,10 +193,10 @@ export default function People() {
     if (formType === "employee") {
       if (role === "manager") {
         endpoint =
-          "https://taskflow-apms.onrender.com/api/auth/manager/add-employee";
+          `${API_URL}/auth/manager/add-employee`;
       } else if (role === "hr") {
         endpoint =
-          "https://taskflow-apms.onrender.com/api/auth/hr/add-employee";
+          `${API_URL}/auth/hr/add-employee`;
       }
     }
 
@@ -205,7 +206,7 @@ export default function People() {
       role === "manager"
     ) {
       endpoint =
-        "https://taskflow-apms.onrender.com/api/auth/manager/add-hr";
+        `${API_URL}/auth/manager/add-hr`;
     }
 
 
@@ -354,8 +355,8 @@ export default function People() {
 
 
       const endpoint = isHR
-        ? `https://taskflow-apms.onrender.com/api/users/hr/${selectedEmployee._id}`
-        : `https://taskflow-apms.onrender.com/api/users/employees/${selectedEmployee._id}`;
+        ? `${API_URL}/users/hr/${selectedEmployee._id}`
+        : `${API_URL}/users/employees/${selectedEmployee._id}`;
 
 
       const response = await fetch(
@@ -459,8 +460,8 @@ export default function People() {
 
 
       const endpoint = isHR
-        ? `https://taskflow-apms.onrender.com/api/users/hr/${user._id}`
-        : `https://taskflow-apms.onrender.com/api/users/employees/${user._id}`;
+        ? `${API_URL}/users/hr/${user._id}`
+        : `${API_URL}/users/employees/${user._id}`;
 
 
       const response = await fetch(

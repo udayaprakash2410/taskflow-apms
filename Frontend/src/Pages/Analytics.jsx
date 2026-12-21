@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
-
-const API_URL = "https://taskflow-apms.onrender.com/api";
+import { API_URL } from "../config/api";
 
 const statusColors = {
   "To Do": "bg-slate-400",

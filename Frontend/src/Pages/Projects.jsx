@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import { useWorkspace } from "../Context/WorkspaceContext";
+import { API_URL } from "../config/api";
 
 export default function Projects() {
   const { role, token } = useWorkspace();
@@ -42,11 +43,11 @@ export default function Projects() {
       setLoading(true);
       setError("");
 
-      let url = "https://taskflow-apms.onrender.com/api/projects";
+      let url = `${API_URL}/projects`;
 
       // Employee gets only assigned projects
       if (role === "employee") {
-        url = "https://taskflow-apms.onrender.com/api/projects/my";
+        url = `${API_URL}/projects/my`;
       }
 
       const response = await fetch(url, {
@@ -105,7 +106,7 @@ export default function Projects() {
       setError("");
 
       const response = await fetch(
-        "https://taskflow-apms.onrender.com/api/projects",
+        `${API_URL}/projects`,
         {
           method: "POST",
 

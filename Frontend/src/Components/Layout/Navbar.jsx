@@ -2,6 +2,7 @@ import { Bell, LogOut, Menu, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../Context/WorkspaceContext";
+import { API_URL } from "../../config/api";
 
 export default function Navbar() {
   const { currentUser, role, token, logout } = useAuth();
@@ -84,7 +85,7 @@ export default function Navbar() {
 
       if (role === "employee") {
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/projects/my",
+          `${API_URL}/projects/my`,
           {
             headers,
           },
@@ -95,7 +96,7 @@ export default function Navbar() {
         }
       } else {
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/projects",
+          `${API_URL}/projects`,
           {
             headers,
           },
@@ -132,7 +133,7 @@ export default function Navbar() {
 
       if (role === "employee") {
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/tasks/my",
+          `${API_URL}/tasks/my`,
           {
             headers,
           },
@@ -143,7 +144,7 @@ export default function Navbar() {
         }
       } else if (role === "manager" || role === "hr") {
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/tasks",
+          `${API_URL}/tasks`,
           {
             headers,
           },
@@ -178,7 +179,7 @@ export default function Navbar() {
 
       if (role === "manager" || role === "hr") {
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/users/employees",
+          `${API_URL}/users/employees`,
           {
             headers,
           },
@@ -213,7 +214,7 @@ export default function Navbar() {
 
       if (role === "manager") {
         const response = await fetch(
-          "https://taskflow-apms.onrender.com/api/users/hr",
+          `${API_URL}/users/hr`,
           {
             headers,
           },
