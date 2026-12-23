@@ -67,6 +67,24 @@ const getDashboardPath = (role) => {
   }
 };
 
+const getLoginErrorMessage = (message) => {
+  const normalizedMessage = String(message || "").toLowerCase();
+
+  if (normalizedMessage.includes("invalid email or password")) {
+    return "Invalid email or password. Please try again.";
+  }
+
+  if (normalizedMessage.includes("cannot connect")) {
+    return "Unable to connect to the server. Please check your connection and try again.";
+  }
+
+  if (normalizedMessage.includes("server error")) {
+    return "We couldn't sign you in right now. Please try again later.";
+  }
+
+  return message || "Unable to sign in. Please try again.";
+};
+
 export default function Login() {
   const navigate = useNavigate();
   const { user, login } = useAuth();
@@ -109,8 +127,8 @@ export default function Login() {
       // Preserve the existing authentication function.
       const result = await login(email.trim(), password);
 
-      if (result === false || result == null) {
-        setError("Invalid email or password. Please try again.");
+      if (result === false || result == null || result.success === false) {
+        setError(getLoginErrorMessage(result?.error));
         return;
       }
 
@@ -140,9 +158,7 @@ export default function Login() {
       // If login updates the context asynchronously, the user
       // state below will redirect after the context updates.
     } catch (err) {
-      setError(
-        err?.message || "Unable to sign in. Please try again."
-      );
+      setError(getLoginErrorMessage(err?.message));
     } finally {
       setLoading(false);
     }
